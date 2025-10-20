@@ -1,0 +1,212 @@
+/* * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffb300, #e65100);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+}
+
+h1 {
+  font-size: 3em;
+  text-shadow: 0 0 20px gold, 0 0 30px orange;
+}
+
+p {
+  font-size: 1.3em;
+  margin: 10px 0;
+  text-shadow: 0 0 10px yellow;
+}
+
+button {
+  background: gold;
+  border: none;
+  padding: 12px 25px;
+  font-size: 1.2em;
+  border-radius: 30px;
+  cursor: pointer;
+  color: black;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff9100;
+  color: white;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+} */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(to bottom right, #3e0066, #ff6f00);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  position: relative;
+}
+
+/* Floating Lights */
+body::before {
+  content: "";
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 1%, transparent 60%) repeat;
+  animation: moveLights 20s linear infinite;
+}
+
+@keyframes moveLights {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(-33%, -33%); }
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  max-width: 90%;
+  padding: 20px;
+}
+
+.glow {
+  font-size: 3em;
+  color: #fff;
+  text-shadow: 0 0 10px gold, 0 0 30px orange, 0 0 50px yellow;
+}
+
+.tagline {
+  font-size: 1.2em;
+  margin: 15px 0;
+}
+
+.input-box {
+  margin-top: 20px;
+}
+
+input {
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  width: 200px;
+  text-align: center;
+  font-size: 1em;
+  box-shadow: 0 0 10px gold;
+}
+
+button {
+  margin-left: 10px;
+  background: gold;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1.1em;
+  border-radius: 25px;
+  cursor: pointer;
+  color: black;
+  transition: 0.3s;
+  box-shadow: 0 0 10px gold;
+}
+
+button:hover {
+  background: #ff9100;
+  color: white;
+  transform: scale(1.1);
+}
+
+.wishText {
+  margin-top: 25px;
+  font-size: 2.3em;
+  animation: glowText 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px gold, 0 0 20px orange; }
+  to { text-shadow: 0 0 30px yellow, 0 0 60px gold; }
+}
+
+/* Share Section */
+#shareSection {
+  margin-top: 25px;
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 0 10px gold;
+}
+
+#shareLink {
+  width: 80%;
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+}
+
+#copyBtn {
+  background: gold;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#copyBtn:hover {
+  background: #ff9100;
+  color: white;
+}
+
+/* Diyas */
+.diya {
+  position: absolute;
+  bottom: 20px;
+  width: 120px;
+  filter: drop-shadow(0 0 10px gold);
+  animation: flicker 2s infinite ease-in-out alternate;
+}
+
+.left-diya { left: 10%; transform: rotate(-5deg); }
+.right-diya { right: 10%; transform: rotate(5deg); }
+
+@keyframes flicker {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
